@@ -1,0 +1,36 @@
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap");
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+.tarjetas{
+    @apply rounded-2xl border border-slate-200 flex-col h-[370px] w-[350px];
+
+    article > div:last-child {
+        @apply m-4 ;
+    }
+
+    h3{
+        @apply font-bold text-2xl px-4 ;
+    }
+
+    div {
+        img{
+        @apply rounded-t-lg ;
+    }
+
+    p{
+        @apply px-4 ;
+    }
+
+    div {
+        @apply flex justify-between px-4;
+
+        p:first-child{
+            @apply text-purple-700 text-[25px];
+        }
+    } 
+}
+}
+
+
