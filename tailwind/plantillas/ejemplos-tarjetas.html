@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plantillas de tarjetas con Tailwind @apply</title>
+    <!-- Compila input.css y enlaza aquí tu archivo de salida -->
+    <link rel="stylesheet" href="output.css">
+</head>
+
+<body class="bg-slate-100 p-6 text-slate-900">
+    <main class="mx-auto max-w-5xl space-y-10">
+        <h1 class="text-3xl font-bold">Mis plantillas de tarjetas</h1>
+
+        <!-- Las tarjetas solo necesitan la clase base + su variante. -->
+        <section>
+            <h2 class="mb-4 text-2xl font-bold">Servicios y funciones</h2>
+            <div class="rejilla-tarjetas">
+                <article class="tarjeta tarjeta-servicio">
+                    <span class="icono">🔧</span>
+                    <h3>Reparación rápida</h3>
+                    <p>Pinchazos, frenos y cambios.</p>
+                    <span class="precio">Desde 8 €</span>
+                </article>
+
+                <article class="tarjeta tarjeta-funcion">
+                    <span class="icono">📋</span>
+                    <h3>Tableros</h3>
+                    <p>Organiza tareas y proyectos en equipo.</p>
+                </article>
+
+                <article class="tarjeta tarjeta-cafe">
+                    <span class="icono">☕</span>
+                    <h3>Espresso</h3>
+                    <p>Intenso y con mucho cuerpo.</p>
+                    <span class="precio">1,50 €</span>
+                </article>
+            </div>
+        </section>
+
+        <section>
+            <h2 class="mb-4 text-2xl font-bold">Tarjetas con imagen y planes</h2>
+            <div class="rejilla-tarjetas">
+                <article class="tarjeta tarjeta-imagen">
+                    <img alt="Ilustración de ejemplo"
+                        src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='500' height='300'%3E%3Crect width='100%25' height='100%25' fill='%23c7d2fe'/%3E%3Ccircle cx='250' cy='150' r='70' fill='%23818cf8'/%3E%3C/svg%3E">
+                    <div class="contenido">
+                        <h3>Producto de ejemplo</h3>
+                        <p>Descripción breve del producto.</p>
+                        <span class="precio">19 €</span>
+                    </div>
+                </article>
+
+                <article class="tarjeta tarjeta-precio">
+                    <h3>Gratis</h3>
+                    <span class="precio">0 €</span>
+                    <p>Para empezar</p>
+                    <ul>
+                        <li>3 tableros</li>
+                        <li>5 personas</li>
+                        <li>Avisos por correo</li>
+                    </ul>
+                    <a class="boton" href="#">Elegir plan</a>
+                </article>
+
+                <article class="tarjeta tarjeta-precio destacada">
+                    <h3>Equipo</h3>
+                    <span class="precio">8 €</span>
+                    <p>Para trabajar juntos</p>
+                    <ul>
+                        <li>Tableros ilimitados</li>
+                        <li>Automatizaciones</li>
+                        <li>Informes</li>
+                    </ul>
+                    <a class="boton" href="#">Elegir equipo</a>
+                </article>
+            </div>
+        </section>
+
+        <section>
+            <h2 class="mb-4 text-2xl font-bold">Testimonio</h2>
+            <article class="tarjeta tarjeta-testimonio">
+                <img alt="Avatar de ejemplo"
+                    src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100'%3E%3Crect width='100%25' height='100%25' fill='%23ddd6fe'/%3E%3Ccircle cx='50' cy='40' r='18' fill='%238b5cf6'/%3E%3Crect x='20' y='65' width='60' height='50' rx='30' fill='%238b5cf6'/%3E%3C/svg%3E">
+                <blockquote>“Un servicio excelente. Volvería a contratarlo.”</blockquote>
+                <h3>Emily R.</h3>
+                <p class="cargo">Clienta</p>
+            </article>
+        </section>
+
+        <section>
+            <h2 class="mb-4 text-2xl font-bold">Tarjeta horizontal</h2>
+            <article class="tarjeta tarjeta-horizontal">
+                <img alt="Ilustración de ejemplo"
+                    src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='500' height='300'%3E%3Crect width='100%25' height='100%25' fill='%23dbeafe'/%3E%3Cpath d='M100 210L230 90L400 210' fill='none' stroke='%232563eb' stroke-width='20'/%3E%3C/svg%3E">
+                <div class="contenido">
+                    <h3>Más información</h3>
+                    <p>En móvil aparece una debajo de otra; desde md se muestran lado a lado.</p>
+                </div>
+            </article>
+        </section>
+    </main>
+</body>
+<script>
+    const luna = document.querySelector("button img:first-child");
+    const sol = document.querySelector("button img:last-child");
+    const boton = document.querySelector("button");
+    boton.addEventListener("click", () => {
+        document.documentElement.classList.toggle("dark");
+        luna.classList.toggle("hidden");
+        sol.classList.toggle("hidden");
+    });
+</script>
+
+</html>
+
+<button class="border-[1px] border-gray-200 rounded-full p-2">
+    <img src="assets-png/icono-luna.png" alt class="h-8 w-8 cursor-pointer ">
+    <img src="assets-png/icono-sol.png" alt class="h-8 w-8  hidden">
+</button>

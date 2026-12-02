@@ -1,0 +1,161 @@
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap");
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+
+/* ==================================================
+   PLANTILLAS REUTILIZABLES DE TARJETAS (TAILWIND 4)
+   Uso: class="tarjeta tarjeta-servicio", etc.
+   ================================================== */
+
+@layer components {
+
+    /* Contenedor para mostrar tarjetas en 1, 2 o 3 columnas */
+    .rejilla-tarjetas {
+        @apply grid grid-cols-1 gap-4;
+
+        @variant sm {
+            @apply grid-cols-2;
+        }
+
+        @variant lg {
+            @apply grid-cols-3;
+        }
+    }
+
+    /* Estilos compartidos por todas las tarjetas */
+    .tarjeta {
+        @apply rounded-xl border border-slate-200 bg-white p-5;
+
+        h3 {
+            @apply text-lg font-bold text-slate-900;
+        }
+
+        p {
+            @apply mt-2 text-sm text-slate-600;
+        }
+
+        .icono {
+            @apply mb-3 inline-flex h-10 w-10 items-center justify-center rounded-lg bg-blue-50 text-blue-600;
+        }
+
+        .precio {
+            @apply mt-3 block text-base font-bold text-blue-600;
+        }
+    }
+
+    /* 1. Servicio: como las tarjetas de Biciclo */
+    .tarjeta-servicio {
+        @apply min-h-44;
+
+        h3 {
+            @apply text-base;
+        }
+    }
+
+    /* 2. Función: como las tarjetas de Nimbo */
+    .tarjeta-funcion {
+        @apply bg-slate-50;
+
+        .icono {
+            @apply bg-violet-100 text-violet-600;
+        }
+    }
+
+    /* 3. Producto sencillo: como las tarjetas de Café Aroma */
+    .tarjeta-cafe {
+        @apply text-center shadow-md;
+
+        .icono {
+            @apply mx-auto bg-transparent text-4xl;
+        }
+
+        .precio {
+            @apply text-2xl text-violet-700;
+        }
+    }
+
+    /* 4. Producto con fotografía */
+    .tarjeta-imagen {
+        @apply overflow-hidden p-0;
+
+        img {
+            @apply h-48 w-full object-cover;
+        }
+
+        .contenido {
+            @apply p-5;
+        }
+    }
+
+    /* 5. Tarjeta de plan o precio, con versión destacada */
+    .tarjeta-precio {
+        @apply flex flex-col gap-3 p-6;
+
+        .precio {
+            @apply text-4xl text-slate-900;
+        }
+
+        ul {
+            @apply list-disc space-y-2 pl-5 text-sm text-slate-600;
+        }
+
+        .boton {
+            @apply mt-auto block rounded-lg border border-violet-600 px-4 py-2 text-center font-semibold text-violet-600;
+        }
+
+        &.destacada {
+            @apply border-violet-600 bg-violet-600;
+
+            h3,
+            p,
+            .precio,
+            ul {
+                @apply text-white;
+            }
+
+            .boton {
+                @apply border-white bg-white text-violet-700;
+            }
+        }
+    }
+
+    /* 6. Testimonio de cliente */
+    .tarjeta-testimonio {
+        @apply flex flex-col items-center text-center;
+
+        img {
+            @apply mb-4 h-16 w-16 rounded-full object-cover;
+        }
+
+        blockquote {
+            @apply mb-4 text-sm text-slate-600;
+        }
+
+        .cargo {
+            @apply text-xs text-slate-400;
+        }
+    }
+
+    /* 7. Tarjeta horizontal con imagen y texto */
+    .tarjeta-horizontal {
+        @apply flex flex-col gap-5;
+
+        @variant md {
+            @apply flex-row items-center;
+        }
+
+        img {
+            @apply h-44 w-full rounded-lg object-cover;
+
+            @variant md {
+                @apply w-1/3;
+            }
+        }
+
+        .contenido {
+            @apply flex-1;
+        }
+    }
+}
