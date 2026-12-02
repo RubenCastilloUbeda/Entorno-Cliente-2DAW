@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="es">
 
 <head>
@@ -6,133 +6,410 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Nómada</title>
     <link rel="stylesheet" href="./src/output.css">
+    <!-- Utilidades de Tailwind que faltan en el CSS compilado, para mantener el cambio en este archivo. -->
+    <style>
+        @layer utilities {
+            .hidden {
+                display: none;
+            }
+
+            .w-full {
+                width: 100%;
+            }
+
+            .min-w-0 {
+                min-width: 0;
+            }
+
+            .max-w-md {
+                max-width: 28rem;
+            }
+
+            .max-w-4xl {
+                max-width: 56rem;
+            }
+
+            .h-64 {
+                height: 16rem;
+            }
+
+            .h-16 {
+                height: 4rem;
+            }
+
+            .w-16 {
+                width: 4rem;
+            }
+
+            .flex-1 {
+                flex: 1;
+            }
+
+            .items-start {
+                align-items: flex-start;
+            }
+
+            .gap-3 {
+                gap: .75rem;
+            }
+
+            .gap-4 {
+                gap: 1rem;
+            }
+
+            .gap-8 {
+                gap: 2rem;
+            }
+
+            .gap-24 {
+                gap: 6rem;
+            }
+
+            .mb-12 {
+                margin-bottom: 3rem;
+            }
+
+            .p-2 {
+                padding: .5rem;
+            }
+
+            .py-4 {
+                padding-block: 1rem;
+            }
+
+            .py-20 {
+                padding-block: 5rem;
+            }
+
+            .py-24 {
+                padding-block: 6rem;
+            }
+
+            .py-28 {
+                padding-block: 7rem;
+            }
+
+            .overflow-hidden {
+                overflow: hidden;
+            }
+
+            .object-cover {
+                object-fit: cover;
+            }
+
+            .text-4xl {
+                font-size: 2.25rem;
+                line-height: 1.1;
+            }
+
+            .text-5xl {
+                font-size: 3rem;
+                line-height: 1.2;
+            }
+
+            .text-lg {
+                font-size: 1.125rem;
+                line-height: 1.75rem;
+            }
+
+            .text-slate-900 {
+                color: #0f172a;
+            }
+
+            .text-slate-600 {
+                color: #475569;
+            }
+
+            .bg-pink-100 {
+                background-color: #fce7f3;
+            }
+
+            .bg-yellow-100 {
+                background-color: #fef9c3;
+            }
+
+            .from-purple-700 {
+                --tw-gradient-from: #8200db;
+                --tw-gradient-stops: var(--tw-gradient-position), var(--tw-gradient-from), var(--tw-gradient-to);
+            }
+
+            .to-pink-500 {
+                --tw-gradient-to: #f6339a;
+            }
+
+            .shadow-lg {
+                box-shadow: 0 10px 15px -3px #0000001a, 0 4px 6px -4px #0000001a;
+            }
+
+            .dark\:bg-slate-950:where(.dark, .dark *) {
+                background-color: #020617;
+            }
+
+            .dark\:bg-slate-900:where(.dark, .dark *) {
+                background-color: #0f172a;
+            }
+
+            .dark\:bg-slate-800:where(.dark, .dark *) {
+                background-color: #1e293b;
+            }
+
+            .dark\:text-white:where(.dark, .dark *) {
+                color: #fff;
+            }
+
+            .dark\:text-slate-300:where(.dark, .dark *) {
+                color: #cbd5e1;
+            }
+
+            .dark\:text-purple-400:where(.dark, .dark *) {
+                color: #c084fc;
+            }
+
+            .dark\:border-slate-800:where(.dark, .dark *) {
+                border-color: #1e293b;
+            }
+
+            .dark\:from-slate-950:where(.dark, .dark *) {
+                --tw-gradient-from: #020617;
+            }
+
+            .dark\:via-slate-900:where(.dark, .dark *) {
+                --tw-gradient-via: #0f172a;
+            }
+
+            .dark\:to-slate-950:where(.dark, .dark *) {
+                --tw-gradient-to: #020617;
+            }
+
+            @media (min-width: 40rem) {
+                .sm\:flex-row {
+                    flex-direction: row;
+                }
+
+                .sm\:items-center {
+                    align-items: center;
+                }
+            }
+
+            @media (min-width: 48rem) {
+                .md\:flex {
+                    display: flex;
+                }
+
+                .md\:grid-cols-3 {
+                    grid-template-columns: repeat(3, minmax(0, 1fr));
+                }
+
+                .md\:gap-8 {
+                    gap: 2rem;
+                }
+
+                .md\:text-6xl {
+                    font-size: 3.75rem;
+                    line-height: 1.2;
+                }
+            }
+        }
+    </style>
 </head>
 
-<body>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-white">
 
-    <header>
-        <nav class="flex justify-between border-b-1 p-4">
-            <a class="font-bold text-xl" href="#">Nómada.</a>
-            <ul class="flex space-x-3 font-semibold">
+    <header class="border-b-1 border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-950">
+        <!-- mx-auto centra el contenedor; flex coloca sus elementos en fila, justify-between los separa
+            e items-center los alinea verticalmente. px-6 y py-4 dejan espacio interior. -->
+        <nav class="mx-auto flex max-w-6xl justify-between items-center px-6 py-4">
+            <a class="font-bold text-2xl" href="#">Nómada<span class="text-purple-600">.</span></a>
+            <!-- hidden oculta los enlaces en móvil; md:flex los muestra en fila desde md.
+                gap-8 separa los enlaces. -->
+            <ul class="hidden md:flex gap-8 font-semibold">
                 <li><a href="#destinos">Destinos</a></li>
                 <li><a href="#ventajas">Ventajas</a></li>
                 <li><a href="#contacto">Contacto</a></li>
             </ul>
 
-            <button type="button" class="rounded-2xl border-1 bg-amber-50">🌙</button>
+            <!-- p-2 deja espacio interior alrededor del icono. -->
+            <button id="tema" type="button" class="rounded-full bg-slate-50 p-2 text-xl dark:bg-slate-800">🌙</button>
         </nav>
     </header>
 
     <main>
-        <section class="bg-linear-to-br from-violet-200 via-white to-violet-200">
-            <div class=" mx-auto grid max-w-6xl items-center gap-10 px-6 py-16 md:grid-cols-2 md:py-24">
-                <div class="flex-col space-y-4 m-4">
-                    <p class="mb-4 inline-block rounded-full bg-purple-100 px-3 py-1 text-sm font-bold text-purple-600">
-                        Más de 120 destinos</p>
-                    <h1 class="text-6xl font-bold">Viajes que se recuerdan</h1>
-                    <p class="w-[350px]">
+        <section
+            class="bg-linear-to-br from-violet-200 via-white to-violet-200 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950">
+            <!-- grid apila el contenido en una columna; md:grid-cols-2 crea dos desde md.
+                 items-center alinea el contenido de las celdas y gap-10 las separa.
+                 py-16 deja espacio vertical, que aumenta con md:py-24. -->
+            <div class="mx-auto grid max-w-6xl items-center gap-10 px-6 py-16 md:grid-cols-2 md:py-24">
+                <!-- flex-col apila los elementos; items-start evita que se estiren horizontalmente.
+                     gap-8 deja espacio entre el distintivo, el título, el párrafo y los botones. -->
+                <div class="flex flex-col items-start gap-8">
+                    <!-- px-3 y py-1 separan el texto del contorno del distintivo. -->
+                    <p
+                        class="inline-block rounded-full bg-purple-100 px-3 py-1 text-sm font-bold text-purple-600 dark:bg-slate-800 dark:text-purple-400">
+                        ✈️ Más de 120 destinos</p>
+                    <h1 class="text-5xl md:text-6xl font-bold">Viajes que se <span
+                            class="text-purple-600 dark:text-purple-400">recuerdan</span></h1>
+                    <p class="text-lg text-slate-600 dark:text-slate-300">
                         Diseñamos tu próxima aventura a medida: tú eliges
                         el destino, nosotros nos ocupamos del resto.
                     </p>
-                    <a href="#destinos" class="bg-purple-700 border rounded-2xl text-white px-4 py-3 shadow-2xl">Ver
-                        destinos</a>
-                    <a href="#contacto" class="border rounded-2xl px-4 py-3 shadow-2xl">Hablar con un experto</a>
+                    <!-- Los botones se apilan con flex-col y se separan con gap-4.
+                         sm:flex-row los coloca en fila y sm:items-center los alinea desde sm. -->
+                    <div class="flex flex-col items-start gap-4 sm:flex-row sm:items-center">
+                        <!-- px-6 y py-3 dejan espacio interior en ambos enlaces. -->
+                        <a href="#destinos"
+                            class="bg-purple-700 rounded-2xl text-white px-6 py-3 shadow-lg font-semibold">Ver
+                            destinos</a>
+                        <a href="#contacto"
+                            class="border border-slate-200 rounded-2xl px-6 py-3 font-semibold dark:border-slate-800">Hablar
+                            con un experto</a>
+                    </div>
                 </div>
 
-                <img src="./img/aurora.jpg" alt="" class="flex rounded-3xl m-auto w-[400px] h-[350px]">
-            </div>
-        </section>
-        <section class="bg-gray-50 space-y-2">
-            <div class="flex-col gap-2 justify-items-center ">
-                <h2 class="font-bold text-2xl">Destinos populares</h2>
-                <p>Los favoritos de nuestros viajeros este año.</p>
-            </div>
-
-            <div class="flex gap-6">
-                <article class="tarjetas">
-                    <div>
-                        <img src="./img/playa.jpg" alt="">
-                    </div>
-
-                    <div>
-                        <h3>Bali, Indonesia</h3>
-                        <p>Playas, templos y arrozales.</p>
-                        <div>
-                            <p>890 €</p>
-                            <p>7 noches</p>
-                        </div>
-                    </div>
-                </article>
-
-                <article class="tarjetas">
-                    <div>
-                        <img src="./img/montana.jpg" alt="">
-                    </div>
-
-                    <div>
-                        <h3>Alpes, Suiza</h3>
-                        <p>Rutas de montaña y lagos de postal.</p>
-                        <div>
-                            <p>1.150 €</p>
-                            <p>5 noches</p>
-                        </div>
-                    </div>
-                </article>
-
-                <article class="tarjetas">
-                    <div>
-                        <img src="./img/ciudad.jpg" alt="">
-                    </div>
-
-                    <div>
-                        <h3>Tokio, Japón</h3>
-                        <p>Neones, cultura y la mejor comida.</p>
-                        <div>
-                            <p>1.390 €</p>
-                            <p>8 noches</p>
-                        </div>
-                    </div>
-                </article>
+                <img src="./img/aurora.jpg" alt="" class="rounded-3xl w-full shadow-2xl">
             </div>
         </section>
 
-        <section>
-            <article>
-                <span>🧭</span>
-                <h3>Viajes a medida</h3>
-                <p>Cada ruta se adapta a tus gustos y a tu ritmo.</p>
-            </article>
+        <!-- py-20 separa el contenido de los extremos de la sección. -->
+        <section id="destinos" class="py-20">
+            <!-- El mismo mx-auto y px-6 mantiene las secciones centradas y alineadas. -->
+            <div class="mx-auto max-w-6xl px-6">
+                <!-- gap-3 separa el título y el subtítulo; mb-12 deja espacio antes de las tarjetas. -->
+                <div class="flex flex-col gap-3 mb-12 text-center">
+                    <h2 class="font-bold text-4xl">Destinos populares</h2>
+                    <p class="text-slate-600 dark:text-slate-300">Los favoritos de nuestros viajeros este año.</p>
+                </div>
 
-            <article>
-                <span>🛟</span>
-                <h3>Ayuda 24/7</h3>
-                <p>Te acompañamos antes, durante y después del viaje.</p>
-            </article>
+                <!-- grid muestra una tarjeta por fila en móvil y md:grid-cols-3 crea tres columnas
+                     desde md. gap-8 separa tanto las filas como las columnas. -->
+                <div class="grid gap-8 md:grid-cols-3">
+                    <article class="overflow-hidden rounded-3xl bg-white shadow-lg dark:bg-slate-900">
+                        <div>
+                            <img src="./img/playa.jpg" alt="" class="w-full h-64 object-cover">
+                        </div>
 
-            <article>
-                <span>💸</span>
-                <h3>Mejor precio</h3>
-                <p>Si lo encuentras más barato, te devolvemos la diferencia.</p>
-            </article>
+                        <!-- p-6 deja espacio interior; flex-col y gap-2 ordenan y separan los textos. -->
+                        <div class="flex flex-col gap-2 p-6">
+                            <h3 class="font-bold text-xl">Bali, Indonesia</h3>
+                            <p class="text-sm text-slate-600 dark:text-slate-300">Playas, templos y arrozales.</p>
+                            <!-- justify-between lleva el precio y la duración a extremos opuestos.
+                                 items-center los alinea verticalmente y gap-4 deja una separación mínima. -->
+                            <div class="flex justify-between items-center gap-4">
+                                <p class="font-bold text-2xl text-purple-600 dark:text-purple-400">890 €</p>
+                                <p class="text-sm text-slate-600 dark:text-slate-300">7 noches</p>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="overflow-hidden rounded-3xl bg-white shadow-lg dark:bg-slate-900">
+                        <div>
+                            <img src="./img/montana.jpg" alt="" class="w-full h-64 object-cover">
+                        </div>
+
+                        <!-- Se repite la distribución vertical y el espacio interior de la primera tarjeta. -->
+                        <div class="flex flex-col gap-2 p-6">
+                            <h3 class="font-bold text-xl">Alpes, Suiza</h3>
+                            <p class="text-sm text-slate-600 dark:text-slate-300">Rutas de montaña y lagos de postal.
+                            </p>
+                            <!-- Precio y duración se alinean en una fila con espacio entre ambos. -->
+                            <div class="flex justify-between items-center gap-4">
+                                <p class="font-bold text-2xl text-purple-600 dark:text-purple-400">1.150 €</p>
+                                <p class="text-sm text-slate-600 dark:text-slate-300">5 noches</p>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="overflow-hidden rounded-3xl bg-white shadow-lg dark:bg-slate-900">
+                        <div>
+                            <img src="./img/ciudad.jpg" alt="" class="w-full h-64 object-cover">
+                        </div>
+
+                        <!-- Mismo espaciado y distribución que las otras tarjetas. -->
+                        <div class="flex flex-col gap-2 p-6">
+                            <h3 class="font-bold text-xl">Tokio, Japón</h3>
+                            <p class="text-sm text-slate-600 dark:text-slate-300">Neones, cultura y la mejor comida.</p>
+                            <!-- Se conserva la fila con el precio a la izquierda y la duración a la derecha. -->
+                            <div class="flex justify-between items-center gap-4">
+                                <p class="font-bold text-2xl text-purple-600 dark:text-purple-400">1.390 €</p>
+                                <p class="text-sm text-slate-600 dark:text-slate-300">8 noches</p>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
         </section>
 
-        <section class="rounded-2xl border border-slate-200 bg-purple-400 p-6 w-[500px] h-[250px]">
-            <h2 class="font-bold text-white text-2xl">¿A dónde te llevamos?</h2>
+        <!-- py-28 deja espacio por encima y por debajo de las ventajas. -->
+        <section id="ventajas" class="bg-white py-28 dark:bg-slate-900">
+            <!-- En móvil las ventajas se apilan con gap-24; desde md se reparten en tres
+                 columnas y md:gap-8 reduce la separación. -->
+            <div class="mx-auto grid max-w-6xl gap-24 px-6 text-center md:grid-cols-3 md:gap-8">
+                <!-- flex-col apila icono, título y descripción; items-center los centra y gap-4 los separa. -->
+                <article class="flex flex-col items-center gap-4">
+                    <!-- flex, items-center y justify-center centran el icono en ambos ejes. -->
+                    <span
+                        class="flex items-center justify-center w-16 h-16 rounded-2xl bg-purple-100 text-2xl dark:bg-slate-800">🧭</span>
+                    <h3 class="font-bold text-xl">Viajes a medida</h3>
+                    <p class="text-slate-600 dark:text-slate-300">Cada ruta se adapta a tus gustos y a tu ritmo.</p>
+                </article>
 
-            <p class=" text-white">Recibe cada semana ofertas exclusivas en tu correo.</p>
+                <!-- Se repite la distribución vertical centrada con gap-4. -->
+                <article class="flex flex-col items-center gap-4">
+                    <!-- El icono queda centrado horizontal y verticalmente con Flexbox. -->
+                    <span
+                        class="flex items-center justify-center w-16 h-16 rounded-2xl bg-pink-100 text-2xl dark:bg-slate-800">🛟</span>
+                    <h3 class="font-bold text-xl">Ayuda 24/7</h3>
+                    <p class="text-slate-600 dark:text-slate-300">Te acompañamos antes, durante y después del viaje.</p>
+                </article>
 
-            <form action="#" method="post" class="flex gap-2" >
-                <input type="email" name="email" placeholder="tu@correo.com" required class="rounded-2xl border-slate-200 bg-white p-3">
-                <button type="submit" class="rounded-2xl border border-slate-200 bg-white p-3">Suscribirme</button>
-            </form>
+                <!-- Mismo apilado, alineación y separación que las otras ventajas. -->
+                <article class="flex flex-col items-center gap-4">
+                    <!-- Mismo centrado del icono en ambos ejes. -->
+                    <span
+                        class="flex items-center justify-center w-16 h-16 rounded-2xl bg-yellow-100 text-2xl dark:bg-slate-800">💸</span>
+                    <h3 class="font-bold text-xl">Mejor precio</h3>
+                    <p class="text-slate-600 dark:text-slate-300">Si lo encuentras más barato, te devolvemos la
+                        diferencia.</p>
+                </article>
+            </div>
         </section>
 
+        <!-- px-6 mantiene un margen interior lateral y py-20 separa el bloque de las otras secciones. -->
+        <section id="contacto" class="px-6 py-20">
+            <!-- mx-auto centra el bloque; flex-col apila su contenido y gap-6 lo separa.
+                 px-6 y py-16 dejan espacio interior alrededor del contenido. -->
+            <div
+                class="mx-auto flex flex-col gap-6 max-w-4xl rounded-3xl bg-linear-to-br from-purple-700 to-pink-500 px-6 py-16 text-center text-white shadow-2xl">
+                <h2 class="font-bold text-4xl">¿A dónde te llevamos?</h2>
+                <p>Recibe cada semana ofertas exclusivas en tu correo.</p>
+                <!-- El formulario se centra con mx-auto. flex-col apila los controles en móvil y
+                     sm:flex-row los coloca en fila desde sm; gap-3 los separa. -->
+                <form action="#" method="post" class="mx-auto flex flex-col gap-3 w-full max-w-md sm:flex-row">
+                    <!-- flex-1 reparte el espacio disponible; min-w-0 permite encoger el campo en la fila.
+                         p-3 deja espacio interior tanto en el campo como en el botón. -->
+                    <input type="email" name="email" placeholder="tu@correo.com" required
+                        class="flex-1 min-w-0 rounded-2xl bg-white text-slate-900 p-3">
+                    <button type="submit"
+                        class="rounded-2xl bg-white text-purple-600 font-semibold p-3">Suscribirme</button>
+                </form>
+            </div>
+        </section>
     </main>
 
-    <footer class="border-t border-slate-800 px-6 py-6 text-center text-sm text-black">
+    <!-- px-6 y py-6 dejan espacio interior a los lados y en vertical. -->
+    <footer
+        class="border-t border-slate-200 px-6 py-6 text-center text-sm text-slate-600 dark:border-slate-800 dark:text-slate-300">
         <p>© 2026 Nómada Viajes · Hecho con Tailwind CSS</p>
     </footer>
 
+    <script>
+        const botonTema = document.getElementById('tema');
+
+        botonTema.addEventListener('click', function () {
+            document.documentElement.classList.toggle('dark');
+            botonTema.textContent = document.documentElement.classList.contains('dark') ? '☀️' : '🌙';
+        });
+    </script>
 </body>
 
 </html>
